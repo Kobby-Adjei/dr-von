@@ -1,0 +1,26 @@
+// What he knows about how this student learns, and the brake that keeps him from rushing. Everything stays in the app's own file on the Mac.
+window.Tutor = class {
+  constructor(o) { Object.assign(this, o); this.acts = 0; this.at = {}; } // get(): saved things, set(): save them
+  static PACE = { calm: 'CALM. Speak slowly, with small pauses. One idea in a turn, two short sentences at most, then stop and wait, however long it takes. Let them look before you explain.', normal: 'NORMAL. One idea in a turn, one to three sentences, then let them answer or do something.', quick: 'QUICK. They want to move. Skip what they showed they know, go to the changing and the harder questions sooner. Still one idea in a turn.' };
+  get mem() { const m = this.get(); return { pace: 'calm', parts: {}, log: [], ...m.learn }; }
+  act() { this.acts++; } // the student said, clicked or typed something
+  part(i) { return { read: 0, ...this.mem.parts[i] }; }
+  async save(i, o, extra = {}) { const m = this.mem; await this.set({ learn: { ...m, ...extra, parts: { ...m.parts, [i]: { ...this.part(i), ...o } } } }); }
+  need(i) { const l = LESSON[i]; return [...(l.blocks?.length ? ['read'] : []), ...(l.knobs?.length ? ['change'] : []), 'explain']; }
+  has(i, what) { const p = this.part(i); return what === 'read' ? p.read >= (LESSON[i].blocks?.length || 1) : ['alone', 'help'].includes(p[what]); }
+  strong(i) { return this.need(i).every(w => this.has(i, w)); }
+  due(now = Date.now()) { return LESSON.map((_, i) => i).filter(i => this.part(i).next && this.part(i).next < now).sort((a, b) => this.part(a).next - this.part(b).next).slice(0, 2); }
+  help() { const l = this.mem.log.slice(-4); if (l.slice(-3).filter(r => r === 'not_yet').length >= 2) return 'MORE HELP: the last things were hard. Take a smaller step, use a new picture from daily life, do one example yourself, then let them do an almost equal one. Say that this is a hard part for everyone.'; if (l.length === 4 && l.every(r => r === 'alone')) return 'LESS HELP: they did the last four alone. Explain less, ask first, and give a harder question or let them predict and change things without hints.'; return 'NORMAL HELP: a hint before the answer.'; }
+  brief() { const m = this.mem, due = this.due(); return `Speed: ${Tutor.PACE[m.pace]}\nHelp: ${this.help()}${due.length ? `\nTime to refresh, one short question each, before anything new: ${due.map(i => `part ${i + 1} (${LESSON[i].ask})`).join('; ')}` : ''}${m.log.length ? '' : '\nYou do not know their level yet. Start with two easy questions, for example what they think training a model means, and listen. Adjust to the answers.'}`; }
+  where(i) { const p = this.part(i), l = LESSON[i]; return this.need(i).map(w => w === 'read' ? `code read: ${Math.min(p.read, l.blocks.length)} of ${l.blocks.length} blocks` : `${w === 'change' ? 'changed a knob' : 'explained it'}: ${{ alone: 'yes, alone', help: 'yes, with help', not_yet: 'not yet' }[p[w]] || 'not yet'}`).join('. ') + '.'; }
+  lesson(i) { const l = LESSON[i]; return `PART ${i + 1}: ${l.t}. In the notebook this is heading number ${i}. Use the heading’s number and words when you talk, because that is what they see. Goal: ${l.goal} The skill an AI engineer needs: ${l.skill}\nPicture to start from: ${l.like}\nWhat they should see: ${l.see}${l.trap ? ' Watch out: ' + l.trap : ''}\nCheck question: ${l.ask} A good answer: ${l.good}${l.knobs?.length ? '\nKNOBS, one at a time, guess first:\n' + l.knobs.map(k => '- ' + k).join('\n') : ''}${l.fix ? '\nREPAIR EXERCISE, for later: ' + l.fix : ''}\nSo far: ${this.where(i)}${l.blocks?.length && !this.has(i, 'read') ? ' Go through the code with next_block.' : ''}\n${this.brief()}`; }
+  async block(i, again) { // one piece of code at a time, and the next one only after the student did something
+    const l = LESSON[i], n = this.part(i).read; if (!l.blocks?.length) return 'This part has no code to read.'; const last = this.at.part === i; if (last && !again && this.acts === this.at.acts) return 'Not yet. The student has not said or done anything since the last block. Stop talking and wait for them.';
+    const k = again && last ? this.at.k : Math.min(n, l.blocks.length); if (k >= l.blocks.length) return 'They have read all the code of this part. Now run it, or let them change something.'; const b = l.blocks[k]; this.at = { part: i, k, acts: this.acts }; if (k === n) await this.save(i, { read: n + 1 });
+    return `BLOCK ${k + 1} of ${l.blocks.length}. Mark it: circle_text words "${b[0]}"${b[1] ? `, to "${b[1]}"` : ', style underline'}. If it is not on the screen, scroll or ask them to.\nWhat it does: ${b[2]}${b[3] ? `\nAsk them: ${b[3]}` : ''}\nExplain only this block, then stop. ${Tutor.PACE[this.mem.pace].split('.')[0]} speed.`;
+  }
+  async mark(i, what, result) { // how well it went, not how it felt
+    const p = this.part(i), DAY = 864e5, o = { [what]: result }, before = this.strong(i); if (result === 'not_yet' && ['alone', 'help'].includes(p[what]) && what === 'change') delete o[what]; if (what === 'explain') { const gap = result === 'alone' ? Math.min(30, (p.gap || .5) * 2.5) : result === 'help' ? 1 : .02; o.gap = Math.max(1, gap); o.next = Date.now() + gap * DAY; }
+    await this.save(i, o, { log: [...this.mem.log, result].slice(-30) }); return !before && this.strong(i);
+  }
+};

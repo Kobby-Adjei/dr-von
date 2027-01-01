@@ -1,1 +1,64 @@
-# dr-von
+# Dr. Von for the Mac
+
+A small teacher that floats on your screen. He listens, talks, sees the screen he stands on, circles things in any app, and can click for you if you let him.
+
+## Install (about 2 minutes)
+Open **Terminal** (press ⌘ Space, type Terminal, press Enter), paste this and press Enter:
+
+    git clone https://github.com/Kobby-Adjei/dr-von.git && cd dr-von && bash install.sh
+
+It downloads Electron (the open-source frame apps like Slack use), checks it, puts Dr. Von inside, signs it on your Mac, and opens it. It clears the "downloaded from the internet" label from the finished app, because signing needs that. It never asks for your password. Needs macOS 13 or newer.
+
+## First start
+1. Paste your Google or OpenRouter key and press **Save and test**. If the Mac asks about "Dr. Von Safe Storage", that is the Keychain locking your key. Choose Always Allow.
+2. Press the microphone on Dr. Von. Allow the **Microphone**, and switch on **Dr. Von** under screen recording. Then press the microphone again: he restarts and begins. Setup shows the switch as on only after a restart.
+3. Press the yellow button and say hello.
+
+"Click and type" is only needed for **Ask first** and **Drive**.
+
+## Use
+- **Click Von**, or the face on the bar: the menu. **Drag** him anywhere.
+- **⌘⇧Space**: start or stop class from any app.
+- **Show me**: he circles, you click. **Ask first**: he asks every time. **Drive**: he clicks simple things alone, and still asks before typing, running code, sharing, deleting or paying.
+- Lost him? The small face in the menu bar at the top can bring him back.
+
+## He watches, so you do not have to report
+- He circles **Save**. You click it: the circle turns green, and he goes on by himself.
+- Rest the pointer on the wrong button and he warns you. He cannot stop a fast click, but he notices it and tells you how to fix it.
+- Circles follow their target when you scroll or move the window. Gone from view? An arrow shows where it is.
+- He knows **that** you click or type, never **which** keys. He always sees the screen during class. **Eye on** in the menu pauses that until you press it again or start the next class.
+
+## How he teaches
+- **Every part has three steps, shown as three dots:** read the code, change something, explain it. Only then the skill is yours.
+- **He goes block by block.** The app holds the next block back until you said, clicked or typed something.
+- **You guess before you run.** Then you turn one knob and compare.
+- **He adapts.** Two misses: smaller steps and a new picture. Four times alone: less help and harder questions. What you explained comes back after a day, then later and later.
+- **Speed:** Calm, Normal or Quick in the menu, or just say "slower".
+- **Small buttons** appear when it is your turn: Got it, Simpler, Why?, Wait.
+- **The knob lab:** say "give me the knob lab". He puts a test bench on your clipboard. Paste it in a new cell under “7. Train it”.
+
+The numbers in his notes come from real runs of `app/lab-cell.py` with the notebook's own code: one run for each setting, 200 steps, on a normal processor. Yours can differ a little.
+
+## His gestures
+Circle, underline, yellow marker, box round a block, arrow, spotlight, numbers 1 2 3, an arrow from one thing to another, and big key caps. He chooses, or you ask: "put a spotlight on it", "number the steps", "show me what goes into what".
+- Point at something and ask **"what is this?"** He checks where your pointer is.
+- A spotlight ends after seven seconds, or as soon as you scroll.
+
+## What leaves your Mac
+While class is on: your voice, and a picture of the whole screen he stands on, about once a second. Notes such as "the student clicked Save" go along. They go to Google, through OpenRouter if you chose it. Finding the exact words to circle happens on your Mac. Stop ends everything. He also stops by himself after five quiet minutes.
+
+## Change him and try it
+The code is in `files/app`. Change a file, run `bash install.sh` again, and the new Von opens. Your key and progress stay, but the Mac asks for its permissions again.
+
+- `teach.js`: how he teaches (his instructions and tools)
+- `lesson.js`, `walk.js`: the course, and what he says about each block of code
+- `tutor.js`: how he adapts to you
+- `eye.js`, `watch.js`: how he sees and follows your screen
+- `ui.html`, `ui.css`, `ui.js`: how he looks
+- `course/train_a_tiny_gpt.ipynb`: the notebook he teaches from
+
+## Remove
+Drag **Dr. Von** from the Applications folder in your home to the Trash. Your key and progress are in `~/Library/Application Support/Dr. Von`.
+
+## Thanks
+Much of the Mac part is based on [OpenSky](https://github.com/saadkamal/opensky) (MIT). All credits are in `files/app/CREDITS.txt`.

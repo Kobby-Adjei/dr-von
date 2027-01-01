@@ -1,0 +1,1 @@
+const { contextBridge, ipcRenderer: i } = require('electron'); contextBridge.exposeInMainWorld('draw', f => i.on('marks', (_, m, von) => f(m, von))); contextBridge.exposeInMainWorld('extra', f => i.on('extra', (_, m) => f(m)));
