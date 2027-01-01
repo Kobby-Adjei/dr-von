@@ -29,7 +29,10 @@ It downloads Electron (the open-source frame apps like Slack use), checks it, pu
 - Circles follow their target when you scroll or move the window. Gone from view? An arrow shows where it is.
 - He knows **that** you click or type, never **which** keys. He always sees the screen during class. **Eye on** in the menu pauses that until you press it again or start the next class.
 
-## How he teaches
+## Ask him anything
+He answers what you ask, about the screen or anything else, and does not explain a page just because it opened. The course is there when you want it: say "teach me this" or "next part", or choose a part in the menu.
+
+## How he teaches, when you ask for a lesson
 - **Every part has three steps, shown as three dots:** read the code, change something, explain it. Only then the skill is yours.
 - **He goes block by block.** The app holds the next block back until you said, clicked or typed something.
 - **You guess before you run.** Then you turn one knob and compare.
