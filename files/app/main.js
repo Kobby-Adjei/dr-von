@@ -53,6 +53,8 @@ on('checkKey', async (p, key) => {
   if (or && r.status === 403) return { bad: 'OpenRouter does not allow live voice with this key. Check your workspace rules.' }; if ([400, 401, 403].includes(r.status)) return { bad: who + ' did not accept this key. Copy it again, without spaces.' }; if (!r.ok) return { bad: `${who} answered with error ${r.status}. Try again in a minute.` };
   const j = await r.json(), models = or ? (j.data || []).map(m => m.id) : (j.models || []).map(m => m.name.replace('models/', '')); let left = null, free = false; if (or) try { const k = await get('https://openrouter.ai/api/v1/key', auth); if (k.ok) { const d = (await k.json()).data; left = d.limit_remaining ?? null; free = !!d.is_free_tier; } } catch {} return { models, left, free };
 });
+// what happened in class, for finding faults: kinds of messages and error codes. Never words, pictures or keys.
+on('log', t => { const f = path.join(app.getPath('userData'), 'class.log'); try { if (fs.existsSync(f) && fs.statSync(f).size > 200000) fs.renameSync(f, f + '.old'); fs.appendFileSync(f, new Date().toISOString() + ' ' + String(t).replace(/[^\x20-\x7e]/g, ' ').slice(0, 200) + '\n', { mode: 0o600 }); } catch {} });
 on('badge', k => { badge = k || null; });
 const perms = () => TEST && global.testPerms ? global.testPerms : mac ? { mic: systemPreferences.getMediaAccessStatus('microphone') === 'granted', screen: systemPreferences.getMediaAccessStatus('screen') === 'granted', hand: systemPreferences.isTrustedAccessibilityClient(false) } : { mic: true, screen: true, hand: true };
 on('perms', perms);
