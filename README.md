@@ -52,6 +52,13 @@ The numbers in his notes come from real runs of `app/lab-cell.py` with the noteb
 - Point at something and ask **"what is this?"** He checks where your pointer is.
 - A spotlight ends after seven seconds, or as soon as you scroll.
 
+## His board: ask him to draw it
+
+Say “draw it” or “I can’t picture this”. He draws on a small board beside him, and talks while it appears: how parts connect, an analogy in small pictures, one neuron close up, numbers going through a layer, attention heads, tables, curves, or a free sketch. The app works out the sums in the neuron and layer pictures, so they are right.
+
+- **Go inside**: click a part, or say “let’s go inside this”. He draws and explains only that part. **‹ Out** or “let’s go out” takes you back.
+- **Open in Excalidraw**: puts the drawing on your clipboard and opens excalidraw.com. Click the empty page and press ⌘V, then change it as you like.
+
 ## What leaves your Mac
 While class is on: your voice, and a picture of the whole screen he stands on, about once a second. Notes such as "the student clicked Save" go along. They go to Google, through OpenRouter if you chose it. Finding the exact words to circle happens on your Mac. Stop ends everything. He also stops by himself after five quiet minutes.
 
@@ -63,6 +70,7 @@ The code is in `files/app`. Change a file, run `bash install.sh` again, and the 
 - `tutor.js`: how he adapts to you
 - `eye.js`, `watch.js`: how he sees and follows your screen
 - `doer.js`, `doer.webp`: his body and every gesture
+- `sketch.js`, `sketch-ideas.js`, `board.js`: what he can draw, and the board it appears on
 - `ui.html`, `ui.css`, `ui.js`: how he looks
 - `course/train_a_tiny_gpt.ipynb`: the notebook he teaches from
 
