@@ -16,28 +16,29 @@
       try { await new Promise((ok, no) => {
         const ws = this.ws = new WebSocket('wss://openrouter.ai/api/alpha/realtime?model=' + encodeURIComponent('google/' + this.model)), mine = () => ws === this.ws && !this.closed; let ready = false, last = '', late;
         const drop = m => { clearTimeout(late); this.ws = null; this.open = false; ws.close(); no(Error(m)); }; late = setTimeout(() => { if (!ready && mine()) drop('OpenRouter did not answer in time. Check your internet and try again.'); }, 15000);
-        const begin = () => { if (ready || !mine()) return; ready = this.open = true; this.tries = 0; clearTimeout(late); this.spent += this.now; this.now = 0; ok(); };
+        const begin = () => { if (ready || !mine()) return; ready = this.open = true; this.upAt = Date.now(); clearTimeout(late); this.spent += this.now; this.now = 0; ok(); };
         ws.onopen = () => { ws.send(JSON.stringify({ type: 'session.update', session: { type: 'realtime', instructions: this.prompt(), output_modalities: ['audio'], tool_choice: 'auto',
           tools: this.tools.map(t => ({ type: 'function', name: t.name, description: t.description, parameters: lower(t.parameters) || { type: 'object', properties: {} } })),
           audio: { input: { format: { type: 'audio/pcm', rate: 24000 }, turn_detection: { type: 'server_vad' }, transcription: {} }, output: { format: { type: 'audio/pcm', rate: 24000 }, voice: this.voice } } } })); setTimeout(() => ws.readyState === 1 && begin(), 4000); /* some models do not confirm the settings */ };
         ws.onmessage = async m => {
           let e; try { e = JSON.parse(typeof m.data === 'string' ? m.data : await m.data.text()); } catch { return; } if (!mine()) return;
-          if (e.type === 'error') { last = e.error?.code || ''; if (ready && (e.error?.event_id === 'picture' || /video/.test(e.error?.param || e.error?.message || ''))) this.onBlind?.(String(last || 'refused').replace(/[^a-z_]/g, '').slice(0, 40)); if (!ready && last !== 'session_option_ignored') drop(/budget|rate_limited|access/.test(last) ? why(last).m : 'OpenRouter could not set up the class (' + String(last).replace(/[^a-z_]/g, '').slice(0, 40) + ').'); return; }
+          if (e.type === 'error') { last = e.error?.code || ''; const code = String(last || 'unknown').replace(/[^a-z_]/g, '').slice(0, 40); this.log(`error ${code} ${ready ? 'in class' : 'at setup'} ${String(e.error?.param || '').replace(/[^\w.]/g, '').slice(0, 60)}`); if (ready && code !== 'session_option_ignored') this.onTrouble?.(code); if (ready && (e.error?.event_id === 'picture' || /video/.test(e.error?.param || e.error?.message || ''))) this.onBlind?.(String(last || 'refused').replace(/[^a-z_]/g, '').slice(0, 40)); if (!ready && last !== 'session_option_ignored') drop(/budget|rate_limited|access/.test(last) ? why(last).m : 'OpenRouter could not set up the class (' + String(last).replace(/[^a-z_]/g, '').slice(0, 40) + ').'); return; }
           if (!ready && e.type === 'session.updated') { begin(); return; }
           this.read(e);
         };
-        ws.onclose = async e => { clearTimeout(late); if (!mine()) return; this.open = false; const w = why(e.reason || last);
+        ws.onclose = async e => { clearTimeout(late); if (!mine()) return; this.open = false; this.log(`closed ${e.code} ${String(e.reason || '').replace(/[^a-z_]/g, '').slice(0, 40)}`); const w = why(e.reason || last);
           if (ready) return w.stop ? this.fail(w.m) : this.again(w.m);
           if (w.stop) return no(Error(w.m)); const c = await checkOpenRouter(this.key); no(Error(c.bad || (c.models.includes('google/' + this.model) ? 'OpenRouter refused the class. Most often the credit is too low: a live class needs about $1 or more in your account.' : 'This key cannot use that voice model. Pick the other one in Setup.'))); };
       }); } finally { await badge(null).catch(() => {}); }
       if (this.met) this.text('(The line dropped for a moment and you lost the conversation. Do not greet again. Carry on with the same part.' + (this.heard.length ? ' The student last said: ' + this.heard.slice(-6).join(' / ') : '') + ')'); this.met = true;
     }
+    nudge(t) { return this.send({ type: 'response.create', response: { instructions: t } }); } // the other documented way to start a turn
     audio(u) { return this.send({ type: 'input_audio_buffer.append', audio: b64(u) }); }
     hush() { this.audio(new Uint8Array(48000)); } // one second of quiet, so he knows you finished
     image(d) { return this.send({ type: 'input_video_buffer.append', event_id: 'picture', video: d }); }
     text(t) { return this.send({ type: 'conversation.item.create', item: { type: 'message', role: 'user', content: [{ type: 'input_text', text: t }] } }) && this.send({ type: 'response.create' }); }
     read(e) {
-      switch (e.type) {
+      this.saw(e.type); switch (e.type) {
         case 'response.output_audio.delta': if (e.delta) this.onAudio(un64(e.delta)); break;
         case 'response.output_audio_transcript.delta': if (e.delta) this.onSaid(e.delta); break;
         case 'input_audio_buffer.speech_started': this.onCut(); break;
