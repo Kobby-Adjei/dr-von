@@ -1,7 +1,7 @@
 const NS = 'http://www.w3.org/2000/svg', all = new Map(), linked = new Map(), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), $ = id => document.getElementById(id), el = (n, o = {}) => { const e = document.createElementNS(NS, n); for (const k in o) e.setAttribute(k, o[k]); return e; };
 const ink = (d, color) => { const g = el('g', { class: 'ink' }); for (const [c, w] of [['#fff', 9], [color, 5]]) { const p = el('path', { 'stroke-width': w, pathLength: 1, d }); p.style.stroke = c; g.append(p); } return g; };
 function make(m) { // one gesture
-  const s = el('svg', { class: 'm' }), t = document.createElement('div'), e = { s, t, w: 0, h: 0, key: '' }; t.className = 'l hide'; if (m.style === 'highlight') s.append(el('rect', { class: 'hl', x: -4, y: -3, width: m.w + 8, height: m.h + 6, rx: 4 })); else if (m.style !== 'none') { const color = m.bad ? '#a3122f' : '#ff3b6b'; s.append(e.ink = ink('', color)); }
+  const s = el('svg', { class: 'm' }), t = document.createElement('div'), e = { s, t, w: 0, h: 0, key: '' }; t.className = 'l hide'; if (m.style === 'highlight') s.append(el('rect', { class: 'hl', x: -4, y: -3, width: m.w + 8, height: m.h + 6, rx: 4 })); else if (m.style !== 'point') { const color = m.bad ? '#a3122f' : '#ff3b6b'; s.append(e.ink = ink('', color)); }
   if (m.number) { const [x, y] = Shapes.badge(m), g = el('g', { class: 'num', transform: `translate(${x},${y})` }), n = el('text', { y: 1 }); n.textContent = m.number; g.append(el('circle', { r: 14 }), n); s.append(g); } document.body.append(s, t); return e;
 }
 function put(m, e) {
