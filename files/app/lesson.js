@@ -1,4 +1,4 @@
-// The course. One entry for each part of train_a_tiny_gpt.ipynb. Dr. Von reads the notes, he does not recite them.
+// The course. One entry for each part of train_a_tiny_gpt.ipynb. The Doer reads the notes, he does not recite them.
 window.LESSON = [
   { t: 'Set up', goal: 'Turn on the free GPU and load the tools.', like: 'Laying out your tools before cooking.', see: 'Runtime menu, Change runtime type, T4 GPU, Save. Then run the first cell. It should print "Training on: cuda".', ask: 'Why do we want a GPU and not the normal processor?', good: 'It does thousands of small sums at the same time, and training is mostly multiplication.', trap: 'If it prints cpu, the GPU is not on.' },
   { t: 'Get the data', goal: 'Download short children’s stories to learn from.', like: 'A child learns to talk from the talk around them. The stories are all this model will ever hear.', see: 'About 89,000 stories.', ask: 'If every story was about dogs, what would the model be bad at?', good: 'Everything that is not about dogs. It only knows its data.' },

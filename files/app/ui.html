@@ -1,16 +1,16 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self' wss://generativelanguage.googleapis.com wss://openrouter.ai"><title>Dr. Von</title><link rel="stylesheet" href="ui.css"></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self' wss://generativelanguage.googleapis.com wss://openrouter.ai"><title>The Doer</title><link rel="stylesheet" href="ui.css"></head><body>
 <div id="col">
  <section id="menu" class="pop" hidden>
   <div id="p-main">
    <header><p id="state" role="status">Ready when you are</p><button id="tosetup" class="ic" aria-label="Setup" title="Setup"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg></button><button id="shut" class="ic" aria-label="Close menu" title="Close menu"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
    <div class="row"><button id="go" class="go">Start class</button><button id="mic" aria-pressed="true" disabled>Mic on</button><button id="eye" aria-pressed="true">Eye on</button></div>
-   <form class="row ask"><input placeholder="Or type to Dr. Von" aria-label="Type to Dr. Von" autocomplete="off"><button>Send</button></form>
+   <form class="row ask"><input placeholder="Or type to The Doer" aria-label="Type to The Doer" autocomplete="off"><button>Send</button></form>
    <ul id="checks" hidden aria-label="Checks"></ul>
    <fieldset><legend>What may he do?</legend><label><input type="radio" name="m" value="show" checked><span>Show me</span></label><label><input type="radio" name="m" value="ask"><span>Ask first</span></label><label><input type="radio" name="m" value="drive"><span>Drive</span></label></fieldset><p id="mh" class="small"></p>
    <fieldset><legend>How fast should he teach?</legend><label><input type="radio" name="s" value="calm" checked><span>Calm</span></label><label><input type="radio" name="s" value="normal"><span>Normal</span></label><label><input type="radio" name="s" value="quick"><span>Quick</span></label></fieldset>
-   <fieldset><legend>What do you want to see?</legend><label><input type="radio" name="l" value="von" checked><span>Dr. Von</span></label><label><input type="radio" name="l" value="bar"><span>Just the bar</span></label></fieldset>
+   <fieldset><legend>What do you want to see?</legend><label><input type="radio" name="l" value="von" checked><span>The Doer</span></label><label><input type="radio" name="l" value="bar"><span>Just the bar</span></label></fieldset>
    <h2>Your course <span id="pc"></span></h2><button id="book">Open my notebook</button><ol id="parts"></ol><p class="small" id="key3"><i class="dots"><i class="y"></i></i> read the code, changed it, explained it</p>
-   <p class="small foot"><span id="cost">This session: $0.00</span><button id="bye" class="link">Quit Dr. Von</button></p>
+   <p class="small foot"><span id="cost">This session: $0.00</span><button id="bye" class="link">Quit The Doer</button></p>
   </div>
   <div id="p-setup" hidden>
    <header><button id="back" class="ic" aria-label="Back" title="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1>Setup</h1></header>
@@ -18,7 +18,7 @@
    <p class="small" id="pg">Make one at <button class="link" data-u="https://aistudio.google.com/apikey">aistudio.google.com/apikey</button>. It is locked in your Mac’s Keychain and sent only to Google.</p>
    <p class="small" id="po" hidden>Make one at <button class="link" data-u="https://openrouter.ai/settings/keys">openrouter.ai/settings/keys</button> with a small credit limit. Needs about $1 or more in your account. He can’t show his words as text there yet.</p>
    <input id="key" type="password" aria-label="Key" placeholder="Paste your key" autocomplete="off" spellcheck="false"><div class="row"><button class="go" id="save">Save and test</button><button id="forget">Forget key</button></div><p class="msg" id="km" role="status"></p>
-   <h2>2. What your Mac must allow</h2><div id="perm"></div><div id="re" hidden><p class="small"><b>Already on in the Mac’s settings?</b> This page only notices after a restart.</p><div class="row"><button class="go" id="relaunch">Restart Dr. Von</button><button id="repair">Ask the Mac again</button></div><p class="small" id="info"></p></div>
+   <h2>2. What your Mac must allow</h2><div id="perm"></div><div id="re" hidden><p class="small"><b>Already on in the Mac’s settings?</b> This page only notices after a restart.</p><div class="row"><button class="go" id="relaunch">Restart him</button><button id="repair">Ask the Mac again</button></div><p class="small" id="info"></p></div>
    <h2>3. Your notebook</h2><input id="nb" type="url" aria-label="Link to your notebook" placeholder="Paste its Colab link"><p class="msg" id="nm" role="status"></p>
    <h2>Voice</h2><div class="row"><select id="voice" aria-label="Voice"><option>Charon</option><option>Puck</option><option>Fenrir</option><option>Kore</option><option>Aoede</option></select><select id="model" aria-label="Model"><option value="gemini-4-live">Gemini 4 Live</option><option value="gemini-3.8-live">Gemini 3.8 Live</option></select></div>
    <h2>What leaves your Mac</h2><p class="small">While class is on: your voice, and a picture of the whole screen he stands on, about once a second, with short notes such as “the student clicked Save”. Never which keys you press. They go to Google (through OpenRouter if you chose it). Close private things first, or press “Eye on” in the menu to pause it. The next class starts with the eye on again. On Google’s free plan, Google may use what you send to improve its products. Stop ends everything.</p>
@@ -31,8 +31,8 @@
  <div id="bubble" hidden><p></p></div>
 </div>
 <div id="body">
- <div id="vonlook"><div id="stage" role="button" tabindex="0" aria-label="Dr. Von. Open the menu"></div><button id="quick" class="ic" aria-label="Start class" title="Start class"></button></div>
- <div id="barlook" hidden><button id="face" aria-label="Open the menu" title="Open the menu"><img src="icon.png" alt=""></button><form class="ask"><input placeholder="Ask Dr. Von…" aria-label="Ask Dr. Von" autocomplete="off"><p id="words" hidden></p></form><i id="dot" hidden></i><button id="quick2" class="ic" aria-label="Start class" title="Start class"></button></div>
+ <div id="vonlook"><div id="stage" role="button" tabindex="0" aria-label="The Doer. Open the menu"></div><button id="quick" class="ic" aria-label="Start class" title="Start class"></button></div>
+ <div id="barlook" hidden><button id="face" aria-label="Open the menu" title="Open the menu"><img src="icon.png" alt=""></button><form class="ask"><input placeholder="Ask The Doer…" aria-label="Ask The Doer" autocomplete="off"><p id="words" hidden></p></form><i id="dot" hidden></i><button id="quick2" class="ic" aria-label="Start class" title="Start class"></button></div>
 </div>
 <div id="said" class="sr" aria-live="polite"></div>
-<script src="vendor/three.min.js"></script><script src="vendor/von.js"></script><script src="audio.js"></script><script src="live.js"></script><script src="openrouter.js"></script><script src="lesson.js"></script><script src="walk.js"></script><script src="tutor.js"></script><script src="teach.js"></script><script src="find-words.js"></script><script src="shapes.js"></script><script src="eye.js"></script><script src="watch.js"></script><script src="ui.js"></script></body></html>
+<script src="doer.js"></script><script src="audio.js"></script><script src="live.js"></script><script src="openrouter.js"></script><script src="lesson.js"></script><script src="walk.js"></script><script src="tutor.js"></script><script src="teach.js"></script><script src="find-words.js"></script><script src="shapes.js"></script><script src="eye.js"></script><script src="watch.js"></script><script src="ui.js"></script></body></html>
