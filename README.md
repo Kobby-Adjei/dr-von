@@ -11,7 +11,8 @@ It downloads Electron (the open-source frame apps like Slack use), checks it, pu
 
 ## First start
 1. Paste your Google or OpenRouter key and press **Save and test**. If the Mac asks about "Dr. Von Safe Storage", that is the Keychain locking your key. Choose Always Allow.
-2. Press the microphone on Dr. Von. Allow the **Microphone**, and switch on **Dr. Von** under screen recording. Then press the microphone again: he restarts and begins. Setup shows the switch as on only after a restart.
+2. Press the microphone on Dr. Von and allow the **Microphone**. A card then asks to see your screen: press **Allow in Settings** and switch on **Dr. Von**. He notices, restarts and begins. **Share just this once** uses the Mac's own box instead: choose the whole screen, not one window.
+   If he ever loses the picture, a red **Share screen** button appears beside him.
 3. Press the yellow button and say hello.
 
 "Click and type" is only needed for **Ask first** and **Drive**.
@@ -56,6 +57,9 @@ The code is in `files/app`. Change a file, run `bash install.sh` again, and the 
 - `eye.js`, `watch.js`: how he sees and follows your screen
 - `ui.html`, `ui.css`, `ui.js`: how he looks
 - `course/train_a_tiny_gpt.ipynb`: the notebook he teaches from
+
+## If something goes wrong
+He says what failed instead of going quiet. `~/Library/Application Support/Dr. Von/class.log` lists what happened in class: kinds of messages and error codes only, never words, pictures or keys.
 
 ## Remove
 Drag **Dr. Von** from the Applications folder in your home to the Trash. Your key and progress are in `~/Library/Application Support/Dr. Von`.

@@ -43,7 +43,7 @@ const wipe = () => { marks = []; if (over && !over.isDestroyed()) paint(); };
 // ---------- talking to the page ----------
 const ours = e => e.senderFrame?.url === 'von://app/ui.html'; const on = (n, f) => ipcMain.handle(n, (e, ...a) => { if (!ours(e)) throw Error('no'); return f(...a); });
 on('load', () => seen());
-on('set', o => { for (const k of ['mode', 'provider', 'voice', 'model', 'orModel', 'eye', 'notebook', 'part', 'done', 'notes', 'resume', 'planB', 'learn']) if (k in o) S[k] = o[k]; save(); if (o.look === 'von' || o.look === 'bar') look(o.look); return seen(); });
+on('set', o => { for (const k of ['mode', 'provider', 'voice', 'model', 'orModel', 'eye', 'notebook', 'part', 'done', 'notes', 'resume', 'learn']) if (k in o) S[k] = o[k]; save(); if (o.look === 'von' || o.look === 'bar') look(o.look); return seen(); });
 on('key', () => keyOf(S.provider));
 on('saveKey', (p, k) => { if (!safeStorage.isEncryptionAvailable()) throw Error('Your Mac did not let me store the key safely.'); S.keys[p] = safeStorage.encryptString(k).toString('base64'); S.provider = p; save(); return seen(); });
 on('forgetKey', p => { delete S.keys[p]; save(); return seen(); });
