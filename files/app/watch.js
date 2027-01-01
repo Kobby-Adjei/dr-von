@@ -12,7 +12,7 @@ window.Watch = class {
   typed(n, now = performance.now()) { this.keys += n; this.keyAt = now; }
   async click(p) {
     const now = performance.now(), hit = this.hit(p), u = this.under, near = u && Math.hypot(u.p.x - p.x, u.p.y - p.y) < .008 && now - u.t < 15000; const known = hit && this.called(hit); if (hit) this.good(hit); const mine = this.pend = { at: now, hit: !!hit, click: true, why: '' }; const n = known ? { text: known } : near ? u.n : await this.name(p).catch(() => null);
-    mine.why = 'The student just clicked ' + (n ? `“${n.text.slice(0, 60)}”` : 'something without readable words') + (hit ? ', which is what you circled.' : '.');
+    mine.why = 'The student just clicked ' + (n ? `“${n.text.slice(0, 60)}”` : 'something without readable words') + (hit ? ', which is what you showed them.' : '.');
   }
   async rest(p) { // the pointer stopped somewhere. Is it about to do harm?
     const now = performance.now(), n = await this.name(p).catch(() => null); this.under = { p, n, t: now }; if (!n || this.hit(p) || now - this.warnAt < 6000) return; const t = this.clean(n.text); if (t.length > 42) return; // a sentence, not a button
