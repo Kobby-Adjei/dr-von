@@ -1,7 +1,7 @@
 // What he knows about how this student learns, and the brake that keeps him from rushing. Everything stays in the app's own file on the Mac.
 window.Tutor = class {
   constructor(o) { Object.assign(this, o); this.acts = 0; this.at = {}; } // get(): saved things, set(): save them
-  static PACE = { calm: 'CALM. Speak slowly, with small pauses. One idea in a turn, two short sentences at most, then stop and wait, however long it takes. Let them look before you explain.', normal: 'NORMAL. One idea in a turn, one to three sentences, then let them answer or do something.', quick: 'QUICK. They want to move. Skip what they showed they know, go to the changing and the harder questions sooner. Still one idea in a turn.' };
+  static PACE = { calm: 'CALM. Speak slowly, with small pauses. One idea in a turn, two short sentences at most, then stop and wait, however long it takes. Let them look before you explain.', normal: 'NORMAL. Small steps, one after the other, at an easy talking speed. Go on by yourself while there is more to the thought, and leave room when it is their turn.', quick: 'QUICK. They want to move. Skip what they showed they know, go to the changing and the harder questions sooner. Still one idea in a turn.' };
   get mem() { const m = this.get(); return { pace: 'calm', parts: {}, log: [], ...m.learn }; }
   act() { this.acts++; } // the student said, clicked or typed something
   part(i) { return { read: 0, ...this.mem.parts[i] }; }
