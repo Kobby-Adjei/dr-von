@@ -41,7 +41,7 @@ It downloads Electron (the open-source frame apps like Slack use), checks it, pu
 The numbers in his notes come from real runs of `app/lab-cell.py` with the notebook's own code: one run for each setting, 200 steps, on a normal processor. Yours can differ a little.
 
 ## His gestures
-**He walks.** When something matters he walks over, stands beside it and presents it with an open hand. Drag him at any moment and he stops. He never stands on what he shows.
+**He walks, but rarely.** Mostly he stays put and marks things from where he is. Now and then, at a big moment, or whenever you ask, he walks over, stands beside it and presents it with an open hand. Drag him at any moment and he stops. He never stands on what he shows.
 
 **He acts.** Wave, cheer, nod, shrug, think, look up or down, crouch, cross his arms, hands on hips, facepalm, turn around, catch his breath, or sit on his throne while you work. He picks what fits what he says.
 
