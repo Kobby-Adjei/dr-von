@@ -5,6 +5,6 @@ ocr-worker.js   word-reader set-up, changed from saadkamal/opensky (MIT)
 live.js         message shapes, resume and renewal rules follow saadkamal/opensky (MIT)
 ui.css          the shape of the bar follows saadkamal/opensky (MIT)
 audio.js, mic-worklet.js   changed from google-gemini/live-api-web-console (Apache 2.0)
-vendor/three.min.js        three.js (MIT)
 node_modules    koffi (MIT), tesseract-wasm (BSD 2-Clause), Tesseract English data (see their folders)
 Electron        (MIT), downloaded by the installer from its official page
+doer.webp, icons           The Doer: the repository owner's own “Davi” character sheet

@@ -5,7 +5,7 @@
 (() => {
   const { b64, un64 } = Bytes;
   // Reason codes from OpenRouter -> plain words. stop: trying again cannot help.
-  const why = r => /budget|insufficient|402/.test(r) ? { m: 'Your OpenRouter credit ran out. Add credit, then press Start.', stop: 1 } : /access_revoked/.test(r) ? { m: 'OpenRouter does not allow live voice with this key. Check the key and your workspace rules.', stop: 1 } : /rate_limited/.test(r) ? { m: 'OpenRouter says too many tries. Wait a minute, then press Start.', stop: 1 } : /client_frame_rejected/.test(r) ? { m: 'OpenRouter refused a message from Dr. Von. Its live voice may have changed.', stop: 1 } : { m: 'The connection to OpenRouter dropped.' };
+  const why = r => /budget|insufficient|402/.test(r) ? { m: 'Your OpenRouter credit ran out. Add credit, then press Start.', stop: 1 } : /access_revoked/.test(r) ? { m: 'OpenRouter does not allow live voice with this key. Check the key and your workspace rules.', stop: 1 } : /rate_limited/.test(r) ? { m: 'OpenRouter says too many tries. Wait a minute, then press Start.', stop: 1 } : /client_frame_rejected/.test(r) ? { m: 'OpenRouter refused a message from The Doer. Its live voice may have changed.', stop: 1 } : { m: 'The connection to OpenRouter dropped.' };
   const lower = s => s && Object.fromEntries(Object.entries(s).map(([k, v]) => [k, k === 'type' && typeof v === 'string' ? v.toLowerCase() : v && typeof v === 'object' && !Array.isArray(v) ? lower(v) : v]));
   // The app itself adds the key to this one connection (see main.js). Checks run there too.
   const badge = key => von.badge(key); window.checkOpenRouter = key => von.checkKey('openrouter', key);

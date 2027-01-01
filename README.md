@@ -1,6 +1,6 @@
-# Dr. Von for the Mac
+# The Doer for the Mac
 
-A small teacher that floats on your screen. He listens, talks, sees the screen he stands on, circles things in any app, and can click for you if you let him.
+A small teacher that floats on your screen: a marble statue in white sunglasses. (The app file, and its name in the Mac's settings, is still **Dr. Von**, so your key, progress and permissions keep working.) He listens, talks, sees the screen he stands on, circles things in any app, and can click for you if you let him.
 
 ## Install (about 2 minutes)
 Open **Terminal** (press ⌘ Space, type Terminal, press Enter), paste this and press Enter:
@@ -41,7 +41,11 @@ It downloads Electron (the open-source frame apps like Slack use), checks it, pu
 The numbers in his notes come from real runs of `app/lab-cell.py` with the notebook's own code: one run for each setting, 200 steps, on a normal processor. Yours can differ a little.
 
 ## His gestures
-Circle, underline, yellow marker, box round a block, arrow, spotlight, numbers 1 2 3, an arrow from one thing to another, and big key caps. He chooses, or you ask: "put a spotlight on it", "number the steps", "show me what goes into what".
+**He walks.** When something matters he walks over, stands beside it and presents it with an open hand. Drag him at any moment and he stops. He never stands on what he shows.
+
+**He acts.** Wave, cheer, nod, shrug, think, look up or down, crouch, cross his arms, hands on hips, facepalm, turn around, catch his breath, or sit on his throne while you work. He picks what fits what he says.
+
+**He draws.** Circle, underline, yellow marker, box round a block, arrow, spotlight, numbers 1 2 3, an arrow from one thing to another, and big key caps. He chooses, or you ask: "put a spotlight on it", "number the steps", "show me what goes into what".
 - Point at something and ask **"what is this?"** He checks where your pointer is.
 - A spotlight ends after seven seconds, or as soon as you scroll.
 
@@ -55,6 +59,7 @@ The code is in `files/app`. Change a file, run `bash install.sh` again, and the 
 - `lesson.js`, `walk.js`: the course, and what he says about each block of code
 - `tutor.js`: how he adapts to you
 - `eye.js`, `watch.js`: how he sees and follows your screen
+- `doer.js`, `doer.webp`: his body and every gesture
 - `ui.html`, `ui.css`, `ui.js`: how he looks
 - `course/train_a_tiny_gpt.ipynb`: the notebook he teaches from
 
