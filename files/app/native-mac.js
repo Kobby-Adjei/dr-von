@@ -27,6 +27,7 @@ module.exports = {
   private: () => !!secure?.(), // true while a password field has the keyboard
   async click(p) { emit(mouse(null, 5, p, 0)); await wait(60); for (const type of [1, 2]) { const e = mouse(null, type, p, 0); field(e, 1, 1); emit(e); } },
   async scroll(lines) { for (let i = 0; i < Math.abs(lines); i++) { emit(wheel(null, 1, 1, -Math.sign(lines))); await wait(8); } },
+  slide(x, y) { emit(wheel(null, 0, 2, -Math.round(y), 'int32_t', -Math.round(x))); }, // a few dots, as two fingers do
   press,
   async type(text) { for (const part of text.match(/\n|[^\n]{1,8}/gu) || []) { if (part === '\n') press('enter'); else for (const down of [true, false]) { const e = keyboard(null, 0, down); flags(e, 0); unicode(e, part.length, Buffer.from(part, 'utf16le')); emit(e, 1); } await wait(12); } },
 };
