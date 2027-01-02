@@ -46,7 +46,7 @@ on('load', () => seen());
 on('set', o => { for (const k of ['mode', 'provider', 'voice', 'model', 'orModel', 'eye', 'notebook', 'part', 'done', 'notes', 'resume', 'learn']) if (k in o) S[k] = o[k]; save(); if (o.look === 'von' || o.look === 'bar') look(o.look); return seen(); });
 on('key', () => S.provider === 'chatgpt' ? (S.plan ? 'plan' : '') : keyOf(S.provider));
 const codex = require('./codex.js')({ tell: m => say({ plan: m }), version: app.getVersion(), test: TEST && process.env.VON_CODEX ? () => JSON.parse(process.env.VON_CODEX) : TEST ? () => null : null }); app.on('before-quit', () => codex.close());
-on('plan', async (what, v) => { if (what === 'state') { const r = await codex.state(); S.plan = !r.bad; save(); return r; } if (what === 'login') { const u = await codex.login(); TEST ? global.testLogin = u : await shell.openExternal(u); return true; } if (['open', 'say', 'text', 'result', 'hang', 'close'].includes(what)) return codex[what](v); throw Error('no'); });
+on('plan', async (what, v) => { if (what === 'state') { const r = await codex.state(); S.plan = !r.bad; save(); return r; } if (what === 'login') { const u = await codex.login(); TEST ? global.testLogin = u : await shell.openExternal(u); return true; } if (['open', 'voice', 'say', 'text', 'result', 'hang', 'close'].includes(what)) return codex[what](v); throw Error('no'); });
 on('saveKey', (p, k) => { if (!safeStorage.isEncryptionAvailable()) throw Error('Your Mac did not let me store the key safely.'); S.keys[p] = safeStorage.encryptString(k).toString('base64'); S.provider = p; save(); return seen(); });
 on('forgetKey', p => { delete S.keys[p]; save(); return seen(); });
 on('checkKey', async (p, key) => {
