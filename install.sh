@@ -31,12 +31,41 @@ cp "$FILES/mac/icon.icns" "$C/Resources/electron.icns"; rm -f "$C/Resources/defa
 mkdir "$C/Resources/app"; cp -R "$FILES/app" "$FILES/licenses" "$FILES/node_modules" "$FILES/package.json" "$C/Resources/app/"
 say "3 of 4  Signing it on this Mac…"
 xattr -cr "$NEW" # signing refuses files that still carry "downloaded" labels
-find "$C/Resources/app/node_modules" -name '*.node' -exec codesign --force --sign - {} \; 2>/dev/null
-codesign --force --deep --sign - "$NEW" 2>/dev/null || stop "the Mac could not sign the app."
+# The Mac remembers permissions by signature. So this Mac makes one certificate for Dr. Von, once, and every update is signed with it.
+# It lives in its own small keychain, is never trusted for anything else, and never leaves this Mac.
+SAFE="$HOME/Library/Application Support/Dr. Von Signing"; KC="$SAFE/signing.keychain-db"
+make_cert() ( # all or nothing: built aside, then moved into place
+  set -e; umask 077; N="$TMP/sign"; mkdir "$N"; SSL=/usr/bin/openssl
+  printf '%s\n' '[req]' 'distinguished_name=d' 'x509_extensions=x' 'prompt=no' '[d]' 'CN=Dr. Von on this Mac' '[x]' 'basicConstraints=critical,CA:false' 'keyUsage=critical,digitalSignature' 'extendedKeyUsage=critical,codeSigning' > "$N/c.cnf"
+  $SSL rand -hex 24 > "$N/pass"; P="$(cat "$N/pass")"
+  $SSL req -x509 -newkey rsa:2048 -nodes -days 7300 -config "$N/c.cnf" -keyout "$N/k.pem" -out "$N/cert.pem"
+  $SSL pkcs12 -export -inkey "$N/k.pem" -in "$N/cert.pem" -out "$N/i.p12" -passout "file:$N/pass"
+  security create-keychain -p "$P" "$N/signing.keychain-db"; security unlock-keychain -p "$P" "$N/signing.keychain-db"
+  security import "$N/i.p12" -k "$N/signing.keychain-db" -P "$P" -T /usr/bin/codesign
+  security set-key-partition-list -S apple-tool:,apple: -s -k "$P" "$N/signing.keychain-db"
+  security lock-keychain "$N/signing.keychain-db"
+  mkdir -p "$SAFE"; chmod 700 "$SAFE"; mv "$N/pass" "$N/cert.pem" "$N/signing.keychain-db" "$SAFE/"
+)
+sign() ( # the keychain is looked up through a throwaway home folder, so the student's own keychain list is never changed
+  set -e; P="$(cat "$SAFE/pass")"; ID1="$(/usr/bin/openssl x509 -in "$SAFE/cert.pem" -noout -fingerprint -sha1 | sed 's/.*=//; s/://g')"
+  mkdir -p "$TMP/home/Library/Preferences" "$TMP/home/Library/Keychains"; export HOME="$TMP/home"
+  security list-keychains -d user -s "$KC"; security unlock-keychain -p "$P" "$KC"; trap 'security lock-keychain "$KC"' EXIT
+  find "$C/Resources/app/node_modules" -name '*.node' -print0 | xargs -0 -n1 codesign --force --sign "$ID1"
+  codesign --force --deep --sign "$ID1" "$NEW"; codesign --verify --deep --strict "$NEW"
+)
+[ -f "$SAFE/cert.pem" ] && [ -f "$SAFE/pass" ] && [ -f "$KC" ] || make_cert >/dev/null 2>&1 || true
+if ! sign >/dev/null 2>&1; then # still works, only the Mac will ask for permissions again after each update
+  say "The lasting signature did not work, so I use a simple one. The Mac will ask for its permissions again."
+  find "$C/Resources/app/node_modules" -name '*.node' -exec codesign --force --sign - {} \; 2>/dev/null
+  codesign --force --deep --sign - "$NEW" 2>/dev/null || stop "the Mac could not sign the app."
+fi
 codesign --verify --deep --strict "$NEW" || stop "the signature check failed."
 pkill -x "$NAME" 2>/dev/null && sleep 1 || true
 mkdir -p "$OUT"
-if [ -e "$APP" ]; then # an update is a new app for the Mac, so old permissions would look on but not work
+WAS="$(codesign -d -r- "$APP" 2>/dev/null | sed -n 's/^designated => //p' || true)"
+if [ -e "$APP" ] && [[ "$WAS" == *"certificate leaf"* ]] && codesign --verify -R="$WAS" "$NEW" 2>/dev/null; then
+  rm -rf "$APP"; say "Updated. Your key, progress and permissions are kept."
+elif [ -e "$APP" ]; then # signed in another way, so a new app for the Mac: old permissions would look on but not work
   rm -rf "$APP"; for P in Microphone ScreenCapture Accessibility; do tccutil reset "$P" "$ID" >/dev/null 2>&1 || true; done
   say "Updated. Your key and progress are kept. Press the microphone on Dr. Von: turn him on for screen recording once, then press the microphone again."
 fi
