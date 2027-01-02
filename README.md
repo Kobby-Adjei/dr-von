@@ -57,6 +57,8 @@ The numbers in his notes come from real runs of `app/lab-cell.py` with the noteb
 Say “draw it” or “I can’t picture this”. He draws on a small board beside him, and talks while it appears: how parts connect, an analogy in small pictures, one neuron close up, numbers going through a layer, attention heads, tables, curves, or a free sketch. The app works out the sums in the neuron and layer pictures, so they are right.
 
 - **Go inside**: click a part, or say “let’s go inside this”. He draws and explains only that part. **‹ Out** or “let’s go out” takes you back.
+- **Play with a neuron**: in the close-up of one neuron, drag a number left or right. The bars and the bulb follow. He may ask you to make the bulb go dark.
+- **Draw yourself**: press **Draw** on the board, or **Draw on the board** in the menu. He sees your circles, boxes and lines, and builds on them.
 - **Open in Excalidraw**: puts the drawing on your clipboard and opens excalidraw.com. Click the empty page and press ⌘V, then change it as you like.
 
 ## What leaves your Mac
@@ -70,7 +72,7 @@ The code is in `files/app`. Change a file, run `bash install.sh` again, and the 
 - `tutor.js`: how he adapts to you
 - `eye.js`, `watch.js`: how he sees and follows your screen
 - `doer.js`, `doer.webp`: his body and every gesture
-- `sketch.js`, `sketch-ideas.js`, `board.js`: what he can draw, and the board it appears on
+- `sketch.js`, `sketch-ideas.js`, `sketch-fix.js`, `sketch-read.js`, `board.js`: what he can draw, and the board it appears on
 - `ui.html`, `ui.css`, `ui.js`: how he looks
 - `course/train_a_tiny_gpt.ipynb`: the notebook he teaches from
 
