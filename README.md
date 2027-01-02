@@ -67,7 +67,7 @@ Say “draw it” or “I can’t picture this”. He draws on a small board bes
 While class is on: your voice, and a picture of the whole screen he stands on, about once a second. Notes such as "the student clicked Save" go along. They go to Google, through OpenRouter if you chose it. Finding the exact words to circle happens on your Mac. Stop ends everything. He also stops by himself after five quiet minutes.
 
 ## Change him and try it
-The code is in `files/app`. Change a file, run `bash install.sh` again, and the new Von opens. Your key and progress stay, but the Mac asks for its permissions again.
+The code is in `files/app`. Change a file, run `bash install.sh` again, and the new Von opens. Your key, progress and permissions stay. The installer makes one signing certificate on your Mac the first time (in `~/Library/Application Support/Dr. Von Signing`) and signs every update with it. Updating from a version before this asks for the permissions one last time.
 
 - `teach.js`: how he teaches (his instructions and tools)
 - `lesson.js`, `walk.js`: the course, and what he says about each block of code
@@ -82,7 +82,7 @@ The code is in `files/app`. Change a file, run `bash install.sh` again, and the 
 He says what failed instead of going quiet. `~/Library/Application Support/Dr. Von/class.log` lists what happened in class: kinds of messages and error codes only, never words, pictures or keys.
 
 ## Remove
-Drag **Dr. Von** from the Applications folder in your home to the Trash. Your key and progress are in `~/Library/Application Support/Dr. Von`.
+Drag **Dr. Von** from the Applications folder in your home to the Trash. Your key and progress are in `~/Library/Application Support/Dr. Von`. The signing certificate is in `~/Library/Application Support/Dr. Von Signing`.
 
 ## Thanks
 Much of the Mac part is based on [OpenSky](https://github.com/saadkamal/opensky) (MIT). All credits are in `files/app/CREDITS.txt`.
