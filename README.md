@@ -59,7 +59,7 @@ Say “draw it” or “I can’t picture this”. He draws on a small board bes
 - **Go inside**: click a part, or say “let’s go inside this”. He draws and explains only that part. **‹ Out** or “let’s go out” takes you back.
 - **Play with a neuron**: in the close-up of one neuron, drag a number left or right. The bars and the bulb follow. He may ask you to make the bulb go dark.
 - **Draw yourself**: press **Draw** on the board, or **Draw on the board** in the menu. He sees your circles, boxes and lines, and builds on them.
-- **Draw on your notebook**: choose **Draw on the screen** in his menu, or say “let me draw on the page”. Circle a line of code and he talks about exactly that. **Use the page** keeps your lines while you click and type. Two fingers scroll the page any time. While class is on they scroll along with the page, and hide when their place is out of view. **Done** or Esc erases them.
+- **Draw on your notebook**: choose **Draw on the screen** in his menu, or say “let me draw on the page”. Circle a line of code and he talks about exactly that. **Use the page** keeps your lines while you click and type. Two fingers scroll the page any time. While class is on they scroll along with the page, and hide when their place is out of view. **Highlight** marks words in yellow, **Arrow** points from one thing to another, and **Copy picture** puts the page with your drawing on the clipboard, ready to paste in your notes. **Done** or Esc erases them.
 - **Open in Excalidraw**: puts the drawing on your clipboard and opens excalidraw.com. Click the empty page and press ⌘V, then change it as you like.
 
 ## What leaves your Mac
