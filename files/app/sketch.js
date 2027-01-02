@@ -7,7 +7,7 @@ window.Sketch = (() => {
   const fit = (t, w, h, max = 26) => { let s = max, l; for (; s > 11; s--) { l = wrap(t, w, s); if (l.length * s * 1.25 <= h && l.every(x => wide(x, s) <= w)) break; } return { s, l }; };
   const text = (t, x, y, s = 20, o = {}) => ({ k: 'text', t: String(t), x, y, s, c: INK, ...o }), inside = (t, x, y, w, h, o = {}) => { const { s, l } = fit(t, w - 18, h - 12, o.max); return text(l.join('\n'), x + w / 2, y + h / 2, s, o); };
   const list = (v, n, what) => { v = (Array.isArray(v) ? v : typeof v === 'string' ? v.split(/\n|;/) : []).map(x => String(x).trim()).filter(Boolean); if (v.length > n) throw Error(`Too much for one picture: at most ${n} ${what}. Draw the main idea, or make two pictures.`); return v; };
-  const nums = s => (String(s).match(/-?\d*\.?\d+(?:e[-+]?\d+)?/gi) || []).map(Number).filter(Number.isFinite), tidy = v => Math.abs(v) >= 1000 ? Math.round(v).toLocaleString('en') : String(+v.toPrecision(3));
+  const nums = s => (String(s).replace(/[−–]/g, '-').match(/(?<![\w.])-?\d*\.?\d+(?:e[-+]?\d+)?/gi) || []).map(Number).filter(Number.isFinite), tidy = v => Math.abs(v) >= 1000 ? Math.round(v).toLocaleString('en') : String(+v.toPrecision(3));
 
   // where the line from the middle of a box to another point leaves the box
   const edge = (b, [x, y], gap = 6) => { const cx = b.x + b.w / 2, cy = b.y + b.h / 2, dx = x - cx, dy = y - cy, k = Math.min((b.w / 2 + gap) / (Math.abs(dx) || 1e-9), (b.h / 2 + gap) / (Math.abs(dy) || 1e-9)); return [cx + dx * k, cy + dy * k]; }, mid = b => [b.x + b.w / 2, b.y + b.h / 2];
