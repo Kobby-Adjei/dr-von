@@ -14,11 +14,23 @@ window.Mic = class {
   }
   stop() { this.stream?.getTracks().forEach(t => t.stop()); this.ctx?.close().catch(() => {}); this.stream = this.ctx = null; }
 };
+// The live voice stops for any sound it takes for speech, and the rest of that answer is lost. So while he talks, it only hears the microphone when the student really speaks:
+// clearly louder than the room and than his own voice, for a moment. A short piece from just before is sent along, so the first word is not missing.
+window.Gate = class {
+  floor = .004; past = []; near = []; openTill = 0; spokeAt = -1e9;
+  pass(u, loud, busy, own = 0, now = performance.now()) { // gives the blocks to send. own: how loud he is right now, 0 to 1
+    if (!busy) this.floor += (loud - this.floor) * (loud < this.floor ? .2 : .004); const on = loud > Math.max(.02, Math.min(.06, this.floor * 4)) + (busy ? Math.min(.03, own * .03) : 0);
+    this.near.push(on); if (this.near.length > 7) this.near.shift(); if (this.near.filter(Boolean).length >= 5) { this.spokeAt = now; this.openTill = now + 800; }
+    if (!busy || now < this.openTill) { const l = [...this.past, u]; this.past = []; return l; }
+    this.past.push(u); if (this.past.length > 10) this.past.shift(); return [new Uint8Array(u.length)]; // quiet, so the line keeps its rhythm
+  }
+  spoke(ms = 2500, now = performance.now()) { return now - this.spokeAt < ms; }
+};
 window.Speaker = class {
   constructor() { this.ctx = new AudioContext({ sampleRate: 24000 }); this.an = this.ctx.createAnalyser(); this.an.fftSize = 512; this.an.connect(this.ctx.destination); this.live = new Set(); this.next = 0; this.wave = new Float32Array(512); }
   play(bytes) {
     const n = bytes.length >> 1; if (!n) return; const v = new DataView(bytes.buffer, bytes.byteOffset), b = this.ctx.createBuffer(1, n, 24000), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = v.getInt16(i * 2, true) / 32768;
-    const s = this.ctx.createBufferSource(); s.buffer = b; s.connect(this.an); const at = Math.max(this.next, this.ctx.currentTime + (this.live.size ? 0 : .08)); s.start(at); this.next = at + b.duration; this.live.add(s); s.onended = () => this.live.delete(s);
+    const s = this.ctx.createBufferSource(); s.buffer = b; s.connect(this.an); const at = Math.max(this.next, this.ctx.currentTime + (this.live.size ? 0 : .18)); s.start(at); this.next = at + b.duration; this.live.add(s); s.onended = () => this.live.delete(s);
   }
   tick() { const c = this.ctx, o = c.createOscillator(), g = c.createGain(), t = c.currentTime; o.frequency.setValueAtTime(880, t); o.frequency.setValueAtTime(1320, t + .07); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.12, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + .22); o.connect(g).connect(c.destination); o.start(t); o.stop(t + .24); } // the small "yes, that one" sound
   cut() { for (const s of this.live) { s.onended = null; try { s.stop(); } catch {} } this.live.clear(); this.next = 0; }
