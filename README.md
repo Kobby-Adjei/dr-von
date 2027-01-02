@@ -30,6 +30,8 @@ It downloads Electron (the open-source frame apps like Slack use), checks it, pu
 - He knows **that** you click or type, never **which** keys. He always sees the screen during class. **Eye on** in the menu pauses that until you press it again or start the next class.
 
 ## Ask him anything
+He speaks Simplified Technical English (ASD-STE100): short sentences, one meaning for each word, one step at a time.
+
 He answers what you ask, about the screen or anything else, and does not explain a page just because it opened. The course is there when you want it: say "teach me this" or "next part", or choose a part in the menu.
 
 ## How he teaches, when you ask for a lesson
