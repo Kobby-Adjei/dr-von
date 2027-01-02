@@ -9,7 +9,7 @@ if (!app.requestSingleInstanceLock()) app.quit(); app.on('second-instance', () =
 // ---------- what he remembers ----------
 const FILE = () => path.join(app.getPath('userData'), 'von.json'), DEF = { look: 'von', mode: 'show', provider: 'google', voice: 'Charon', model: 'gemini-4-live', orModel: 'gemini-4-live', eye: true, notebook: '', part: 0, done: {}, notes: [], at: null, keys: {} }; let S = { ...DEF };
 const load = () => { try { S = { ...DEF, ...JSON.parse(fs.readFileSync(FILE(), 'utf8')) }; } catch {} if (S.mode === 'drive') S.mode = 'ask'; S.eye = true; /* seeing is the normal state, a pause never outlives the app */ }, save = () => { const t = FILE() + '.new'; fs.writeFileSync(t, JSON.stringify(S), { mode: 0o600 }); fs.renameSync(t, FILE()); };
-const seen = () => { const { keys, ...rest } = S; return { ...rest, has: { google: !!keys.google, openrouter: !!keys.openrouter }, mac }; };
+const seen = () => { const { keys, ...rest } = S; return { ...rest, has: { google: !!keys.google, openrouter: !!keys.openrouter, chatgpt: !!S.plan }, mac }; };
 const keyOf = p => { try { return S.keys[p] ? safeStorage.decryptString(Buffer.from(S.keys[p], 'base64')) : ''; } catch { return ''; } };
 
 // ---------- his window ----------
@@ -44,7 +44,9 @@ const wipe = () => { marks = []; if (over && !over.isDestroyed()) paint(); };
 const ours = e => e.senderFrame?.url === 'von://app/ui.html'; const on = (n, f) => ipcMain.handle(n, (e, ...a) => { if (!ours(e)) throw Error('no'); return f(...a); });
 on('load', () => seen());
 on('set', o => { for (const k of ['mode', 'provider', 'voice', 'model', 'orModel', 'eye', 'notebook', 'part', 'done', 'notes', 'resume', 'learn']) if (k in o) S[k] = o[k]; save(); if (o.look === 'von' || o.look === 'bar') look(o.look); return seen(); });
-on('key', () => keyOf(S.provider));
+on('key', () => S.provider === 'chatgpt' ? (S.plan ? 'plan' : '') : keyOf(S.provider));
+const codex = require('./codex.js')({ tell: m => say({ plan: m }), version: app.getVersion(), test: TEST && process.env.VON_CODEX ? () => JSON.parse(process.env.VON_CODEX) : TEST ? () => null : null }); app.on('before-quit', () => codex.close());
+on('plan', async (what, v) => { if (what === 'state') { const r = await codex.state(); S.plan = !r.bad; save(); return r; } if (what === 'login') { const u = await codex.login(); TEST ? global.testLogin = u : await shell.openExternal(u); return true; } if (['open', 'say', 'text', 'result', 'hang', 'close'].includes(what)) return codex[what](v); throw Error('no'); });
 on('saveKey', (p, k) => { if (!safeStorage.isEncryptionAvailable()) throw Error('Your Mac did not let me store the key safely.'); S.keys[p] = safeStorage.encryptString(k).toString('base64'); S.provider = p; save(); return seen(); });
 on('forgetKey', p => { delete S.keys[p]; save(); return seen(); });
 on('checkKey', async (p, key) => {
