@@ -10,7 +10,7 @@ Open **Terminal** (press ⌘ Space, type Terminal, press Enter), paste this and 
 It downloads Electron (the open-source frame apps like Slack use), checks it, puts Dr. Von inside, signs it on your Mac, and opens it. It clears the "downloaded from the internet" label from the finished app, because signing needs that. It never asks for your password. Needs macOS 13 or newer.
 
 ## First start
-1. Paste your Google or OpenRouter key and press **Save and test**. If the Mac asks about "Dr. Von Safe Storage", that is the Keychain locking your key. Choose Always Allow.
+1. Paste your Google or OpenRouter key and press **Save and test**. Or choose **ChatGPT plan** to use the plan you already pay for: it needs OpenAI’s [Codex](https://developers.openai.com/codex/cli) program, signed in with ChatGPT. Voice chat then uses your plan’s limit, which your other Codex work shares, and never your OpenRouter credit or an API key. Pointing and drawing take a few seconds longer there. If the Mac asks about "Dr. Von Safe Storage", that is the Keychain locking your key. Choose Always Allow.
 2. Press the microphone on Dr. Von and allow the **Microphone**. A card then asks to see your screen: press **Allow in Settings** and switch on **Dr. Von**. He notices, restarts and begins. **Share just this once** uses the Mac's own box instead: choose the whole screen, not one window.
    If he ever loses the picture, a red **Share screen** button appears beside him.
 3. Press the yellow button and say hello.
@@ -66,7 +66,7 @@ Say “draw it” or “I can’t picture this”. He draws on a small board bes
 - **Open in Excalidraw**: puts the drawing on your clipboard and opens excalidraw.com. Click the empty page and press ⌘V, then change it as you like.
 
 ## What leaves your Mac
-While class is on: your voice, and a picture of the whole screen he stands on, about once a second. Notes such as "the student clicked Save" go along. They go to Google, through OpenRouter if you chose it. Finding the exact words to circle happens on your Mac. Stop ends everything. He also stops by himself after five quiet minutes.
+While class is on: your voice, and a picture of the whole screen he stands on, about once a second. Notes such as "the student clicked Save" go along. They go to Google, through OpenRouter if you chose it. With your ChatGPT plan they go to OpenAI, and pictures go only when he looks or something happened. Finding the exact words to circle happens on your Mac. Stop ends everything. He also stops by himself after five quiet minutes.
 
 ## Change him and try it
 The code is in `files/app`. Change a file, run `bash install.sh` again, and the new Von opens. Your key, progress and permissions stay. The installer makes one signing certificate on your Mac the first time (in `~/Library/Application Support/Dr. Von Signing`) and signs every update with it. Updating from a version before this asks for the permissions one last time.
