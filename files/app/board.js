@@ -22,16 +22,16 @@ $('o').onclick = () => boardDo('out'); document.getElementById('x').onclick = ()
 
 // ---------- the student's own pen ----------
 let mine = [], ink = '#1e2a2e', now = null, idle; const pen = $('pen');
-const curve = p => { if (p.length < 3) return `M${p[0].join(' ')}L${(p[1] || [p[0][0] + .1, p[0][1]]).join(' ')}`; let d = `M${p[0].join(' ')}`; for (let i = 1; i < p.length - 1; i++) d += `Q${p[i].join(' ')} ${(p[i][0] + p[i + 1][0]) / 2} ${(p[i][1] + p[i + 1][1]) / 2}`; return d + `L${p.at(-1).join(' ')}`; };
+const { curve } = Pen;
 const stroke = s => { const e = el('path', { class: 'ink', d: curve(s.p), stroke: s.c }); svg.append(e); return e; }, inkAgain = () => { svg.querySelectorAll('.ink').forEach(e => e.remove()); mine.forEach(stroke); if (now) now.e = stroke(now); };
 const spot = e => { const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(svg.getScreenCTM().inverse()); return [Math.round(Math.max(0, Math.min(1000, p.x)) * 10) / 10, Math.round(Math.max(0, Math.min(700, p.y)) * 10) / 10]; };
 const setPen = on => { pen.setAttribute('aria-pressed', on); pen.textContent = on ? 'Done' : 'Draw'; $('ink').hidden = !on; document.body.classList.toggle('pen', on); $('p').hidden = on; };
 const tell = wait => { clearTimeout(idle); boardDo('drew', mine); if (wait) idle = setTimeout(() => boardDo('drawn'), 2200); };
 pen.onclick = () => { const on = pen.getAttribute('aria-pressed') !== 'true'; setPen(on); if (!on && idle) { clearTimeout(idle); idle = 0; boardDo('drawn'); } };
-document.querySelectorAll('[data-c].ic, #ink [data-c]').forEach(b => { b.style.setProperty('--c', b.dataset.c); b.onclick = () => { ink = b.dataset.c; document.querySelectorAll('#ink [data-c]').forEach(x => x.setAttribute('aria-pressed', x === b)); }; });
+Pen.colors($('ink'), c => { ink = c; });
 $('undo').onclick = () => { mine.pop(); inkAgain(); tell(); }; $('wipe').onclick = () => { mine = []; inkAgain(); tell(); };
 svg.addEventListener('pointerdown', e => { if (!document.body.classList.contains('pen') || e.button) return; e.preventDefault(); clearTimeout(idle); svg.setPointerCapture(e.pointerId); now = { p: [spot(e)], c: ink }; now.e = stroke(now); });
-svg.addEventListener('pointermove', e => { if (!now) return; for (const v of e.getCoalescedEvents?.().length ? e.getCoalescedEvents() : [e]) { const p = spot(v), q = now.p.at(-1); if (now.p.length < 600 && Math.hypot(p[0] - q[0], p[1] - q[1]) > 2.5) now.p.push(p); } now.e.setAttribute('d', curve(now.p)); });
+svg.addEventListener('pointermove', e => { if (!now) return; Pen.grow(now, e, spot); now.e.setAttribute('d', curve(now.p)); });
 const lift = () => { if (!now) return; const { p, c } = now; now = null; if (mine.length < 150) mine.push({ p, c }); inkAgain(); idle = 1; tell(true); }; svg.addEventListener('pointerup', lift); svg.addEventListener('pointercancel', lift);
 
 // ---------- a neuron to play with: drag a number left or right, and everything follows ----------

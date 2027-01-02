@@ -1,0 +1,1 @@
+const { contextBridge, ipcRenderer: i } = require('electron'); contextBridge.exposeInMainWorld('ink', f => i.on('ink', (_, m) => f(m))); contextBridge.exposeInMainWorld('inkDo', (w, v) => i.invoke('inkDo', w, v));
